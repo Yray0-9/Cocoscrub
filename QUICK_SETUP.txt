@@ -1,0 +1,146 @@
+╔═══════════════════════════════════════════════════════════════════╗
+║         COCOSCRUB STRIPE PAYMENT - QUICK SETUP CARD              ║
+╚═══════════════════════════════════════════════════════════════════╝
+
+📋 STEP-BY-STEP SETUP (5 Minutes)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1️⃣ GET STRIPE KEYS (2 min)
+   • Go to: https://dashboard.stripe.com/register
+   • Create FREE account
+   • Visit: https://dashboard.stripe.com/test/apikeys
+   • Copy BOTH keys:
+     ✓ Publishable Key (pk_test_...)
+     ✓ Secret Key (sk_test_... - click "Reveal")
+
+2️⃣ CONFIGURE FLUTTER APP (1 min)
+   File: lib/config/stripe_config.dart
+   
+   Line 8:  publishableKey = 'pk_test_YOUR_KEY_HERE'
+   Line 11: backendUrl = 'http://YOUR_IP/agrilink_backend'
+   
+   Example: backendUrl = 'http://192.168.1.10/agrilink_backend'
+
+3️⃣ CONFIGURE PHP BACKEND (1 min)
+   File: backend/api/payment/create_payment_intent.php
+   
+   Line 25: setApiKey('sk_test_YOUR_SECRET_KEY_HERE')
+
+4️⃣ INSTALL STRIPE SDK (1 min)
+   Open terminal:
+   
+   cd "c:\flutter projects\Final Project\agrilink_eccommerce\backend"
+   composer install
+   
+   No Composer? Get it: https://getcomposer.org/download/
+
+5️⃣ SETUP PHP SERVER
+   • Copy backend folder to: C:\xampp\htdocs\agrilink_backend\
+   • Start Apache in XAMPP
+   • Test URL: http://YOUR_IP/agrilink_backend/api/payment/create_payment_intent.php
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🧪 TEST PAYMENT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+USE THESE TEST CARD DETAILS (No real money charged):
+
+┌─────────────────────────────────────────────────────────────────┐
+│ Card Number:     4242 4242 4242 4242                            │
+│ Expiry Date:     12/25  (any future date)                       │
+│ CVV:             123    (any 3 digits)                           │
+│ Cardholder Name: Juan Dela Cruz                                 │
+└─────────────────────────────────────────────────────────────────┘
+
+Other Test Cards:
+• 4000 0000 0000 9995 = Declined
+• 4000 0025 0000 3155 = Authentication Required
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 HOW TO TEST
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+WEB PERSISTENCE (IMPORTANT)
+• When running the app on Chrome during development, Flutter may launch Chrome with a temporary user profile and a random port. That clears IndexedDB/localStorage between runs and causes added data to disappear.
+• Use the included persistent launcher on Windows to keep the browser profile and port stable:
+
+   From the project root run:
+
+   ```powershell
+   .\run_chrome_persistent.bat
+   ```
+
+• Or use the VS Code task: *Run Task → Run Chrome Persistent* (keeps profile at `.chrome-profile`)
+
+
+1. Run Flutter app (persistent Chrome): flutter run -d chrome --web-hostname 127.0.0.1 --web-port 8080 --web-browser-flag=--user-data-dir=C:/Mobile-app-for-techno/agrilink_eccommerce/.chrome-profile
+2. Add products to cart
+3. Click "Checkout"
+4. Fill delivery information
+5. Payment method: Stripe (default)
+6. Click "Place Order"
+7. Enter test card: 4242 4242 4242 4242
+8. Confirm payment ✅
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔍 VERIFY PAYMENT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Stripe Dashboard:
+• View Payments: https://dashboard.stripe.com/test/payments
+• View Logs:     https://dashboard.stripe.com/test/logs
+
+You'll see:
+✓ Payment amount (in centavos)
+✓ Customer information
+✓ Success/Failed status
+✓ Transaction ID
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+⚠️ IMPORTANT REMINDERS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ DO:
+• Use test keys (pk_test_, sk_test_)
+• Test with card 4242 4242 4242 4242
+• Keep secret key ONLY in backend
+• Use your actual IP address (not localhost)
+
+❌ DON'T:
+• Put secret key in Flutter app
+• Use real card details in test mode
+• Share your secret key
+• Forget to install composer dependencies
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🐛 QUICK TROUBLESHOOTING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Problem: Connection refused
+→ Check XAMPP is running
+→ Verify backend URL in stripe_config.dart
+→ Use IP address, not "localhost"
+
+Problem: Class 'Stripe\Stripe' not found
+→ Run: composer install (in backend folder)
+
+Problem: Invalid API key
+→ Copy full key (no spaces)
+→ Use test keys (pk_test_, sk_test_)
+
+Problem: Payment sheet doesn't appear
+→ Check publishable key is set
+→ Restart Flutter app
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📚 FULL DOCUMENTATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+See: STRIPE_INTEGRATION_GUIDE.md (detailed step-by-step guide)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✨ YOU'RE READY!
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Your COCOSCRUB app now has REAL Stripe payment integration!
+Show your professor a live payment with transaction ID. Good luck! 🚀

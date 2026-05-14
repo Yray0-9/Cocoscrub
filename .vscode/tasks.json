@@ -1,0 +1,22 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Run Chrome Persistent",
+			"type": "shell",
+			"command": "flutter",
+			"args": [
+				"run",
+				"-d",
+				"chrome",
+				"--web-hostname",
+				"127.0.0.1",
+				"--web-port",
+				"8080",
+                "--web-browser-flag=--user-data-dir=${workspaceFolder}/.chrome-profile"
+			],
+			"isBackground": true,
+			"group": "build"
+		}
+	]
+}

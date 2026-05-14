@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- COCOSCRUB Brand Colors -->
+    <color name="cocoscrub_green">#2D6A4F</color>
+    <color name="cocoscrub_orange">#FF6B35</color>
+</resources>
